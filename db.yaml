@@ -4,6 +4,7 @@ metadata:
   name: relais-db
   namespace: alexandre
 spec:
+  serviceName: db
   replicas: 1
   selector:
     matchLabels:
@@ -19,7 +20,6 @@ spec:
         - name: db
           image: ghcr.io/jsurquin/relais-db:latest
           ports:
-            - name: postgres
               containerPort: 5432
           env:
             - name: POSTGRES_USER
