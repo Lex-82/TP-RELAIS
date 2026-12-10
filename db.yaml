@@ -52,7 +52,7 @@ spec:
               mountPath: /var/lib/postgresql/data
   volumeClaimTemplates:
     - metadata:
-        name: relais-data
+        name: relais-data-alexandre
       spec:
         accessModes:
           - ReadWriteOnce
