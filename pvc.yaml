@@ -9,8 +9,9 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   storageClassName: relais-local
+  hostPath:
+    path: /mnt/data/relais
+    type: DirectoryOrCreate
   claimRef:
     namespace: alexandre
     name: relais-data
-    path: /mnt/data/relais-alexandre
-    type: DirectoryOrCreate
