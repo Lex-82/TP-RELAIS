@@ -64,14 +64,9 @@ kind: Service
 metadata:
   name: api
   namespace: alexandre
-  labels:
-    app: api
 spec:
-  type: ClusterIP
   selector:
-    app: api
+    app: relais-api
   ports:
-    - name: http
-      port: 3000
+    - port: 3000
       targetPort: 3000
-      protocol: TCP
