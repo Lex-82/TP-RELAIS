@@ -3,8 +3,6 @@ kind: Deployment
 metadata:
   name: web
   namespace: alexandre
-  labels:
-    app: web
 spec:
   replicas: 2
   selector:
@@ -44,8 +42,6 @@ kind: Service
 metadata:
   name: web
   namespace: alexandre
-  labels:
-    app: web
 spec:
   selector:
     app: relais-web
