@@ -20,7 +20,7 @@ spec:
         - name: db
           image: ghcr.io/jsurquin/relais-db:latest
           ports:
-              containerPort: 5432
+            - containerPort: 5432
           env:
             - name: POSTGRES_USER
               valueFrom:
