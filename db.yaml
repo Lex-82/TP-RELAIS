@@ -52,10 +52,16 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data
-      volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: relais-data
+  volumeClaimTemplates:
+    - metadata:
+        name: relais-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: relais-local
+        resources:
+          requests:
+            storage: 1Gi
 ---
 apiVersion: v1
 kind: Service
@@ -65,7 +71,6 @@ metadata:
   labels:
     app: relais-db
 spec:
-  type: ClusterIP
   selector:
     app: relais-db
   ports:
@@ -73,16 +78,3 @@ spec:
       port: 5432
       targetPort: 5432
       protocol: TCP
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: relais-data
-  namespace: alexandre
-spec:
-  storageClassName: relais-local
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
