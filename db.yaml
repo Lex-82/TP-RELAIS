@@ -48,7 +48,7 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 5
           volumeMounts:
-            - name: relais-data
+            - name: relais-data-alexandre
               mountPath: /var/lib/postgresql/data
   volumeClaimTemplates:
     - metadata:
