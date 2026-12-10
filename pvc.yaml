@@ -10,7 +10,7 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   storageClassName: relais-local
   hostPath:
-    path: /app/data/relais-data
+    path: /mnt/data/relais-data
     type: DirectoryOrCreate
   claimRef:
     namespace: alexandre
