@@ -3,8 +3,6 @@ kind: StatefulSet
 metadata:
   name: relais-db
   namespace: alexandre
-  labels:
-    app: relais-db
 spec:
   replicas: 1
   selector:
@@ -20,11 +18,9 @@ spec:
       containers:
         - name: db
           image: ghcr.io/jsurquin/relais-db:latest
-          imagePullPolicy: Always
           ports:
             - name: postgres
               containerPort: 5432
-              protocol: TCP
           env:
             - name: POSTGRES_USER
               valueFrom:
@@ -49,6 +45,8 @@ spec:
                 - relais
                 - -d
                 - relais
+            initialDelaySeconds: 5
+            periodSeconds: 5
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data
@@ -68,13 +66,9 @@ kind: Service
 metadata:
   name: db
   namespace: alexandre
-  labels:
-    app: relais-db
 spec:
   selector:
     app: relais-db
   ports:
-    - name: postgres
-      port: 5432
+    - port: 5432
       targetPort: 5432
-      protocol: TCP
