@@ -55,7 +55,7 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: relais-data
+            claimName: pvc-relais-data
 ---
 apiVersion: v1
 kind: Service
@@ -77,7 +77,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: relais-data
+  name: pvc-relais-data
   namespace: alexandre
 spec:
   accessModes:
