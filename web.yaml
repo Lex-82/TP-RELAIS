@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: web
+  name: relai-web
   namespace: alexandre
 spec:
   replicas: 2
