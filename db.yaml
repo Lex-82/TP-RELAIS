@@ -4,7 +4,7 @@ metadata:
   name: relais-db
   namespace: alexandre
 spec:
-  serviceName: db
+  serviceName: relais-db
   replicas: 1
   selector:
     matchLabels:
@@ -50,16 +50,10 @@ spec:
           volumeMounts:
             - name: relais-data
               mountPath: /var/lib/postgresql/data
-  volumeClaimTemplates:
-    - metadata:
-        name: relais-data-alexandre
-      spec:
-        accessModes:
-          - ReadWriteOnce
-        storageClassName: relais-local-alexandre
-        resources:
-          requests:
-            storage: 1Gi
+      volumes:
+        - name: relais-data
+          persistentVolumeClaim:
+            claimName: relais-data-alexandre
 ---
 apiVersion: v1
 kind: Service
