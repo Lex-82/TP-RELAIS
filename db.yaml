@@ -80,6 +80,7 @@ metadata:
   name: pvc-relais-data
   namespace: alexandre
 spec:
+  storageClassName: relais-local
   accessModes:
     - ReadWriteOnce
   resources:
